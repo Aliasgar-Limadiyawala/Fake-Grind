@@ -1,1 +1,30 @@
 
+name: Daily Fake Grind
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create blank space
+        run: |
+          printf '\n' >> .grind
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "YOUR_GITHUB_NOREPLY_EMAIL"
+          git add .grind
+          git commit -m "chore: daily grind"
+          git push
